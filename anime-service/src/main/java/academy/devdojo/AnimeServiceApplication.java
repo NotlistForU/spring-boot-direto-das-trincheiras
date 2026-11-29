@@ -12,10 +12,7 @@ public class AnimeServiceApplication {
 
 	public static void main(String[] args) {
 
-
-		var applicationContent = SpringApplication.run(AnimeServiceApplication.class, args);
-		Arrays.stream(applicationContent.getBeanDefinitionNames())
-				.forEach(System.out::println);
+		SpringApplication.run(AnimeServiceApplication.class, args);
 	}
 
 }
