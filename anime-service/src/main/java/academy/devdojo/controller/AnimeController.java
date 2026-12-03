@@ -5,6 +5,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
+import java.util.random.RandomGenerator;
 
 @Slf4j
 @RestController
@@ -31,6 +34,14 @@ public class AnimeController {
                 .stream()
                 .filter(anime -> anime.getId().equals(id)).findFirst()
                 .orElse(null);
+    }
+
+    @PostMapping
+    public List<Anime> save(@RequestBody Anime anime) {
+        log.info("Anime received: '{}'", anime.getName());
+        anime.setId(ThreadLocalRandom.current().nextLong(3, 100));
+        Anime.getAnimes().add(anime);
+        return Anime.getAnimes();
     }
 
 }

@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Getter
@@ -14,17 +15,19 @@ public class Anime {
     private Long id;
     private String name;
 
+    @Getter
+    private static List<Anime> animes = new ArrayList<>();
+
+    {
+        var codeGears = new Anime(1L, "CodeGears");
+        var psychoPass = new Anime(2L, "Psycho-Pass");
+        var berserker = new Anime(3L, "Berserker");
+
+        animes.addAll(List.of(codeGears, psychoPass, berserker));
+    }
+
     public Anime(String name) {
         this.name = name;
     }
 
-    private static final List<Anime> ANIMES = List.of(
-            new Anime(1L, "CodeGears"),
-            new Anime(2L, "Psycho-Pass"),
-            new Anime(3L, "Berserker")
-    );
-
-    public static List<Anime> getAnimes() {
-        return ANIMES;
-    }
 }
