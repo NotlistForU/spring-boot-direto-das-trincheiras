@@ -18,7 +18,7 @@ public class Anime {
     @Getter
     private static List<Anime> animes = new ArrayList<>();
 
-    {
+    static {
         var codeGears = new Anime(1L, "CodeGears");
         var psychoPass = new Anime(2L, "Psycho-Pass");
         var berserker = new Anime(3L, "Berserker");
