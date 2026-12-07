@@ -1,6 +1,8 @@
 package academy.devdojo.controller;
 
 import academy.devdojo.domain.Producer;
+import academy.devdojo.request.ProducerPostRequest;
+import academy.devdojo.response.ProducerGetResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -8,6 +10,8 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -39,14 +43,29 @@ public class ProducerController {
     }
 
     @PostMapping(produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE,
-    headers = "x-api-key=1234")
-    public ResponseEntity<List<Producer>> save(@RequestBody Producer producer) {
-        log.info("Producer received: '{}'", producer.getName());
-        producer.setId(ThreadLocalRandom.current().nextLong(3, 100));
+            headers = "x-api-key=1234")
+    public ResponseEntity<List<ProducerGetResponse>> save(@RequestBody ProducerPostRequest postRequest) {
+        log.info("Producer received: '{}'", postRequest.getName());
+        var producer = Producer.builder()
+                .id(ThreadLocalRandom.current().nextLong(3, 100))
+                .name(postRequest.getName())
+                .createdAt(LocalDateTime.now())
+                .build();
         Producer.getProducers().add(producer);
+
+        List<ProducerGetResponse> listProducers = new ArrayList<>();
+        for (var obj: Producer.getProducers()) {
+            var response = ProducerGetResponse.builder()
+                    .id(obj.getId())
+                    .name(obj.getName())
+                    .createAt(obj.getCreatedAt())
+                    .build();
+
+            listProducers.add(response);
+        }
         var responseHeaders = new HttpHeaders();
         responseHeaders.add("Authorization", "My key");
-        return ResponseEntity.status(HttpStatus.CREATED).headers(responseHeaders).body(Producer.getProducers());
+        return ResponseEntity.status(HttpStatus.CREATED).headers(responseHeaders).body(listProducers);
     }
 
 }
