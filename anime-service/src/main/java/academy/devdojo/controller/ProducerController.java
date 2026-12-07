@@ -2,7 +2,10 @@ package academy.devdojo.controller;
 
 import academy.devdojo.domain.Producer;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -37,11 +40,13 @@ public class ProducerController {
 
     @PostMapping(produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE,
     headers = "x-api-key=1234")
-    public List<Producer> save(@RequestBody Producer producer) {
+    public ResponseEntity<List<Producer>> save(@RequestBody Producer producer) {
         log.info("Producer received: '{}'", producer.getName());
         producer.setId(ThreadLocalRandom.current().nextLong(3, 100));
         Producer.getProducers().add(producer);
-        return Producer.getProducers();
+        var responseHeaders = new HttpHeaders();
+        responseHeaders.add("Authorization", "My key");
+        return ResponseEntity.status(HttpStatus.CREATED).headers(responseHeaders).body(Producer.getProducers());
     }
 
 }
